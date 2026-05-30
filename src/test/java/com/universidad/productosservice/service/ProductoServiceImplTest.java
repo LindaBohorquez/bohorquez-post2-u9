@@ -14,6 +14,7 @@ import org.mockito.InjectMocks;
 import org.mockito.Mock;
 import org.mockito.junit.jupiter.MockitoExtension;
 
+import java.util.List;
 import java.util.Optional;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
@@ -59,6 +60,20 @@ class ProductoServiceImplTest {
 
 		assertEquals("Mouse", resultado.getNombre());
 		assertEquals(50.0, resultado.getPrecio());
+	}
+
+	@Test
+	void listarTodos_productosExistentes_retornaListaCompleta() {
+		List<Producto> productos = List.of(
+				new Producto(1L, "Laptop", 1500.0, 10),
+				new Producto(2L, "Mouse", 50.0, 100));
+		when(productoRepository.findAll()).thenReturn(productos);
+
+		List<Producto> resultado = productoService.listarTodos();
+
+		assertEquals(2, resultado.size());
+		assertEquals("Laptop", resultado.getFirst().getNombre());
+		verify(productoRepository, times(1)).findAll();
 	}
 
 	@Test

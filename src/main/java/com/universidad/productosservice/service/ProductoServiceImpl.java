@@ -4,6 +4,8 @@ import com.universidad.productosservice.domain.Producto;
 import com.universidad.productosservice.repository.ProductoRepository;
 import org.springframework.stereotype.Service;
 
+import java.util.List;
+
 @Service
 public class ProductoServiceImpl implements ProductoService {
 
@@ -27,6 +29,11 @@ public class ProductoServiceImpl implements ProductoService {
 
 		Producto producto = new Producto(null, nombre.strip(), precio, stock);
 		return productoRepository.save(producto);
+	}
+
+	@Override
+	public List<Producto> listarTodos() {
+		return productoRepository.findAll();
 	}
 
 	@Override
